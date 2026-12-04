@@ -1,9 +1,7 @@
 /**
  * Exercise (Chapter 1: Introduction to Java) — while loops and integer
  * arithmetic.
- *
  * Complete {@link #digitSum(int)} below using a while loop.
- *
  * Relevant reading: 1.8.3. while Loops (and 1.2. Variables and Types).
  */
 public class DigitSum {
@@ -22,6 +20,15 @@ public class DigitSum {
      */
     public static int digitSum(int n) {
         // TODO: complete
-        return 0;
+        int sum = 0;
+        String m = String.valueOf(n);
+        int i = 0;
+        while (i <= m.length()-1){
+            if (m.charAt(i) != '-') {
+                sum += (Integer.parseInt(m.substring(i, i + 1)));
+            }
+            i++;
+        }
+        return sum;
     }
 }

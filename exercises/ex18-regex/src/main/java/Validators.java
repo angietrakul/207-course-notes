@@ -20,8 +20,9 @@ public class Validators {
    * @return true iff input is a valid email address
    */
   public static boolean isEmail(String input) {
-    // TODO: return input.matches("...") with an appropriate pattern.
-    return false;
+    // return input.matches("...") with an appropriate pattern.
+    String s = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]*\\.[a-z][a-z]+";
+    return input.matches(s);
   }
 
   /**
@@ -33,8 +34,9 @@ public class Validators {
    * @return true iff input matches the phone-number pattern
    */
   public static boolean isPhoneNumber(String input) {
-    // TODO
-    return false;
+    //
+    String s = "[0-9]{3}-[0-9]{3}-[0-9]{4}";
+    return input.matches(s);
   }
 
   /**
@@ -46,7 +48,8 @@ public class Validators {
    * @return true iff input is a valid Java identifier
    */
   public static boolean isJavaVariableName(String input) {
-    // TODO
-    return false;
+    //
+    String s = "^[a-zA-Z_$][a-zA-Z0-9_$}]*";
+    return input.matches(s);
   }
 }

@@ -1,12 +1,12 @@
 /**
  * Exercise (Chapter 2: Classes) — static vs. instance fields.
- *
+
  * A <em>static</em> field belongs to the class and is shared by every object; an
  * <em>instance</em> field belongs to each individual object. Here, every Robot
  * shares one counter of how many Robots have been made, while each Robot has its
  * own id and name. Complete the constructor and getters below. Edit only this
  * file.
- *
+
  * Relevant reading: 2.2. Variables in classes, 2.7. Class (static) methods.
  */
 public class Robot {
@@ -27,10 +27,11 @@ public class Robot {
    * @param name this Robot's name
    */
   public Robot(String name) {
-    // TODO: set this.name; set this.id to the current value of count (so the
+    // set this.name; set this.id to the current value of count (so the
     //       first Robot gets id 0); then increase count by 1.
-    this.id = 0;
-    this.name = null;
+    this.id = Robot.count;
+    Robot.count += 1;
+    this.name = name;
   }
 
   /**
@@ -39,8 +40,8 @@ public class Robot {
    * @return the shared Robot count
    */
   public static int getCount() {
-    // TODO
-    return 0;
+    //
+    return Robot.count;
   }
 
   /**
@@ -49,8 +50,8 @@ public class Robot {
    * @return this Robot's id
    */
   public int getId() {
-    // TODO
-    return 0;
+    //
+    return id;
   }
 
   /**
@@ -59,7 +60,7 @@ public class Robot {
    * @return this Robot's name
    */
   public String getName() {
-    // TODO
-    return null;
+    // 
+    return name;
   }
 }
