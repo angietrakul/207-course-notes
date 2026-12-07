@@ -37,7 +37,7 @@ public class MyHashing {
    * @return the seed value from before this call
    */
   public int hash(int value) {
-    // TODo
+    // TOD
     int prev_seed = this.seed;
     this.seed = value;
     return prev_seed;
