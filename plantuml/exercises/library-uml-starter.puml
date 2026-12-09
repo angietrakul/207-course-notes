@@ -27,19 +27,87 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+' Book and DVD as separate classes. They differ only in loan period, so a single
+' class with a loanPeriodDays field would also be defensible. Separate classes
+' leave room for type-specific data later (e.g. author, runtime).
+class Book {
+  + getLoanPeriodDays() : int
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+class DVD {
+  + getLoanPeriodDays() : int
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+' Reference-only items are Items that do NOT realize Borrowable, so you can't
+' call borrow() on them at all. The type system enforces the rule.
+class ReferenceItem {
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+interface Borrowable {
+  + borrow(member : Member) : void
+  + returnItem() : void
+  + isOnLoan() : boolean
+  + getLoanPeriodDays() : int
+  + placeHold(member : Member) : Hold
+}
 
-' TODO: add the arrows between all of your types.
+' Member and Librarian are both people the library knows about. The spec only
+' tells us that members have a member number, so the shared supertype is thin.
+' It is a judgment call whether it's worth having.
+abstract class Person {
+  - name : String
+  + getName() : String
+}
+
+class Member {
+  - memberNumber : String
+  - lateFee : double
+  + logIn(memberNumber : String) : boolean
+  + placeHold(item : Borrowable) : Hold
+  + getLateFee() : double
+  + clearLateFee() : void
+}
+
+class Librarian {
+  + addItem(catalogue : Catalogue, item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Catalogue {
+  + add(item : Item) : void
+  + find(catalogueNumber : String) : Item
+}
+
+' A hold records which member is waiting for which (on-loan) item. The item
+' keeps its queue of holds: the item is what you have in hand when it's
+' returned, which is exactly when someone needs to know about the holds.
+class Hold {
+  - datePlaced : LocalDate
+  + getMember() : Member
+  + getItem() : Borrowable
+}
+
+' --- Arrows -----------------------------------------------------------------
+
+' Inheritance: every kind of item is an Item
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+
+' Only borrowable items realize Borrowable
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+' Member and Librarian share a common supertype
+Person <|-- Member
+Person <|-- Librarian
+
+' Associations
+Catalogue "1" o-- "*" Item : contains >
+Borrowable "1" --> "*" Hold : holds >
+Hold "*" --> "1" Member : placed by >
+Borrowable "*" --> "0..1" Member : borrowed by >
+Librarian ..> Catalogue : adds items to >
+Librarian ..> Member : waives fee of >
 
 @enduml
